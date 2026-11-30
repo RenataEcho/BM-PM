@@ -4,7 +4,7 @@
 if(window.parent!==window&&window.parent.FR005){window.FR005=window.parent.FR005;return;}
 const H=3600000,stages=['待审核','已撤销','已拒绝','制作中','稿件审核中','待领取','已领取稿件'];
 const terminal=s=>['已撤销','已拒绝','已领取稿件'].includes(s);
-const messages={accept:'你的定向约稿申请已通过，剪辑手将为你制作稿件。',ready:'你的定向约稿稿件已审核通过，稿件待领取，请前往约稿记录领取。'};
+const messages={reject:reason=>'很抱歉，您的约稿申请被拒绝'+(String(reason||'').trim()?'，拒绝原因：'+String(reason).trim():''),accept:'你的定向约稿申请已通过，剪辑手将为你制作稿件。',ready:'你的定向约稿稿件已审核通过，稿件待领取，请前往约稿记录领取。'};
 const editors=[{name:'小陈',id:'100099',projects:['番茄小说','知乎故事']},{name:'阿禾剪辑',id:'100102',projects:['红果短剧','番茄小说']},{name:'苏晚',id:'100103',projects:['番茄小说']},{name:'陈予',id:'100104',projects:['番茄小说']}],projects=['番茄小说','知乎故事','红果短剧'];
 const feeRules=Object.freeze({'周凯':Object.freeze({charge:'platform',share:'50%'}),'小陈':Object.freeze({charge:'platform',share:'50%'}),'苏晚':Object.freeze({charge:'custom',cost:30,share:'35%'}),'陈予':Object.freeze({charge:'custom',cost:50,share:'40%'})});
 const countSkus=Object.freeze([Object.freeze({times:1,points:100}),Object.freeze({times:5,points:400})]);
@@ -32,10 +32,10 @@ function seed(){
  return r;});
  records.push({...records.find(r=>r.id==='A5103'),id:'A5117',permissionLost:true});
  [['A5120','C4010'],['A5121','C4011'],['A5122','C4011']].forEach(([id,sourceId])=>{const c=getClaim(sourceId),r={...c,id,sourceId,status:'待领取',created:now-H,note:'延续原稿风格制作下一篇成片。',received:false,available:true};r.manuscript=makeManuscript(r);r.manuscript.status='已通过';records.push(r);});
- notifications=[{id:'N1',record:'A5103',text:messages.accept,time:now-H},{id:'N2',record:'A5106',text:messages.ready,time:now-H/2},...['A5120','A5121','A5122'].map((id,i)=>({id:'N'+(i+3),record:id,text:messages.ready,time:now-H/3}))];
+ notifications=[{id:'N6',record:'A5102',text:messages.reject(get('A5102').rejectReason),time:now-3*H},{id:'N1',record:'A5103',text:messages.accept,time:now-H},{id:'N2',record:'A5106',text:messages.ready,time:now-H/2},...['A5120','A5121','A5122'].map((id,i)=>({id:'N'+(i+3),record:id,text:messages.ready,time:now-H/3}))];
 }
 function expire(){claims.forEach(c=>{if(c.status==='待回填'&&now>=c.fillDue){c.status='超时未回填';}});}
-function notify(r,type){notifications.unshift({id:'N'+sequence++,record:r.id,text:messages[type],time:now});}
+function notify(r,type){notifications.unshift({id:'N'+sequence++,record:r.id,text:type==='reject'?messages.reject(r.rejectReason):messages[type],time:now});}
 function submit(form){
  const c=getClaim(form.sourceId);if(!c||c.userId!=='200861'||c.status!=='已回填')return error('仅可从本人已回填稿件发起约稿');
  const editor=editors.find(e=>e.id===c.editorId);if(!editor?.enabled||!editor.projects.includes(c.project))return error('原剪辑手暂不能承接当前项目，请稍后重试');
@@ -56,7 +56,7 @@ function act(id,action,payload={}){
  if(['accept','reject','revoke'].includes(action)){
   if(r.status!=='待审核')return error('申请状态已更新，接受后不可取消');
   if(action==='reject'&&!payload.reason?.trim())return error('请填写拒绝原因');
-  r.status=action==='accept'?'制作中':action==='reject'?'已拒绝':'已撤销';if(action==='accept')notify(r,'accept');if(action==='reject')r.rejectReason=payload.reason.trim();
+  r.status=action==='accept'?'制作中':action==='reject'?'已拒绝':'已撤销';if(action==='accept')notify(r,'accept');if(action==='reject'){r.rejectReason=payload.reason.trim();notify(r,'reject');}
  }else if(action==='uploadStart'){
   if(r.status!=='制作中'||r.upload)return error('当前不能发起新的上传');if(r.permissionLost)return error('请联系客服开启项目权限后再上传');r.uploadError='';r.upload={started:now,progress:32,metadata:{...payload}};
  }else if(action==='uploadSuccess'){
