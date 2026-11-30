@@ -66,7 +66,10 @@ const root=path.resolve(__dirname,'../../../../demo/iteration');
   assert.equal(await page.evaluate(()=>claimRows.some(c=>c.id==='c2')),false,'删除错误的退婚卡片');
   await page.evaluate(()=>window.dispatchEvent(new MessageEvent('message',{source:parent,origin:location.origin,data:{type:'fr-wen-005:screen',screen:'notifications'}})));
   assert.equal(await page.locator('.fr-message-tabs button').count(),3);
-  assert.equal(await page.locator('.fr-notifications .card .desc').nth(1).innerText(),'你的定向约稿稿件已审核通过，稿件待领取，请前往约稿记录领取。');
+  assert.equal(await page.locator('.fr-notifications .card .desc').nth(2).innerText(),'你的定向约稿稿件已审核通过，稿件待领取，请前往约稿记录领取。');
+  const rejection=page.locator('.fr-notifications .card').filter({hasText:'很抱歉，您的约稿申请被拒绝'});assert.equal(await rejection.count(),1);assert.match(await page.locator('.fr-notifications .card .desc').first().innerText(),/^很抱歉，您的约稿申请被拒绝/);assert.match(await rejection.innerText(),/拒绝原因：当前档期已满，暂时无法承接。/);await rejection.locator('[data-fr=detail]').click();assert.match(await page.locator('.fr-record').innerText(),/A5102/);assert.match(await page.locator('.fr-record').innerText(),/已拒绝/);await page.evaluate(()=>window.dispatchEvent(new MessageEvent('message',{source:parent,origin:location.origin,data:{type:'fr-wen-005:screen',screen:'notifications'}})));
+  await page.evaluate(()=>{FR005.notifications.unshift({id:'test-no-reason',record:'A5102',text:FR005.messages.reject(''),time:FR005.now});draw();});assert.equal(await page.locator('.fr-notifications .card .desc').first().innerText(),'很抱歉，您的约稿申请被拒绝');
+
   await page.locator('[data-fr="notice-tab"][data-fr-id="活动"]').click();assert.match(await page.locator('.fr-message-empty').innerText(),/暂无消息/);
   await page.locator('[data-fr="notice-tab"][data-fr-id="系统"]').click();await page.locator('#fr-notice-search input').fill('不存在的消息');await page.locator('#fr-notice-search button').click();assert.equal(await page.locator('.fr-notifications .card').count(),0);
   await page.locator('#fr-notice-search input').fill('');await page.locator('#fr-notice-search button').click();await page.locator('[data-fr="notice-read"]').click();assert.equal(await page.locator('.fr-message-tabs sup').count(),0);
