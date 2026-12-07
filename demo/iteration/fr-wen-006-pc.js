@@ -2,6 +2,7 @@
   'use strict';
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const activities = [
     {id:'zhihu',project:'知乎故事',title:'知乎故事会员有效用户激励重磅回归',description:'百亿补贴、天天分成',start:'2026.11.25 00:00',end:'2026.12.01 23:59',views:518763,joined:40366,tags:['创作激励','会员活动','项目·知乎故事'],status:'进行中',participated:true,tabs:['intro','cases','ranking'],buttons:['查看活动规则','前往项目'],logo:'zhihu',cover:'zhihu'},
     {id:'hongguo',project:'红果网文-漫剧投测',title:'红果网文AIGC漫剧投测限时涨价',description:'发现漫剧创作新机会',start:'2026.11.13 00:00',end:'2026.12.03 23:59',views:527813,joined:40930,tags:['漫剧投测','创作活动'],status:'进行中',tabs:['intro','cases'],buttons:['查看活动规则'],logo:'hongguo',cover:'hongguo'},
@@ -19,7 +20,7 @@
   let page='home',filter='全部',listState='normal',detailState='normal',buttonScope='intro',current=null,detailTab='intro',opener=null,sourceScroll=0,sourcePage='home',toastTimer,detailVersion=0;
   const notifyState=()=>window.parent.postMessage({type:'fr-wen-006:state',listState,detailState,buttonScope},location.origin);
   const number = n => n === null || n === undefined ? '—' : String(n);
-  const stat = (n,label) => `${label} ${number(n)}`;
+  const stat = (n,label) => `${icon(label==='浏览'?'eye':'users')}${label} ${number(n)}`;
   const stateMessage = (title,description='',action='') => `<div class="empty-state"><span class="empty-mark" aria-hidden="true">${title.includes('失败')?'↻':title.includes('查看')?'⊘':'▤'}</span><strong>${title}</strong>${description?`<p>${description}</p>`:''}${action}</div>`;
   const skeletons = count => `<div class="${page==='home'?'':'activity-grid'}" aria-busy="true" aria-label="活动加载中">${Array.from({length:count},()=>'<div class="skeleton-card" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>').join('')}</div>`;
   function data() {
@@ -36,11 +37,11 @@
     return `<img class="${cover?'activity-cover':'project-logo'}" src="fr-wen-006-assets/${asset}.png" alt="" ${cover?'':'loading="lazy"'}>`;
   }
   function card(a) {
-    return `<button class="activity-card" data-activity="${a.id}" aria-label="查看活动：${esc(a.title)}"><div class="card-project"><strong>项目·<span class="project-name">${esc(a.project)}</span></strong><span class="status ${a.status==='已结束'?'ended':''}">${a.status}</span></div><div class="card-main">${logo(a)}<div class="card-copy"><h3>${esc(a.title)}</h3><p>${esc(a.description)}</p></div></div><div class="card-time">活动时间：${esc(a.start||'—')} ～ ${esc(a.end||'—')}</div><div class="card-bottom"><div class="card-stats"><span>${stat(a.views,'浏览')}</span><span>${stat(a.joined,'参与')}</span></div></div></button>`;
+    return `<button class="activity-card" data-activity="${a.id}" aria-label="查看活动：${esc(a.title)}"><div class="card-project"><strong>项目·<span class="project-name">${esc(a.project)}</span></strong><span class="status ${a.status==='已结束'?'ended':''}">${a.status}</span></div><div class="card-main">${logo(a)}<div class="card-copy"><h3>${esc(a.title)}</h3><p>${esc(a.description)}</p></div></div><div class="card-time">${icon('clock')}<span>活动时间：${esc(a.start||'—')} ～ ${esc(a.end||'—')}</span></div><div class="card-bottom"><div class="card-stats"><span>${stat(a.views,'浏览')}</span><span>${stat(a.joined,'参与')}</span></div></div></button>`;
   }
   function filtered(){return data().filter(a=>filter==='全部'||filter==='已参与'&&a.participated||a.status===filter);}
   function home() {
-    return `<div class="home-grid"><div class="home-primary"><section class="hero"><div><span class="eyebrow">OPC 数字生态工作台</span><h2>数据透明 | 秒级提现 | 秒级到账</h2><p>PC 端重点服务高频接单、批量操作、团队协作。收益以平台记录为准。</p></div><div class="hero-buttons"><button class="btn" data-outside>进入项目接单</button><button class="btn" data-outside>查看今日收益</button></div></section><section class="metrics" aria-label="工作台数据"><div class="metric"><span>今日预估</span><strong>¥0.0</strong><small>较昨天持平</small></div><div class="metric"><span>待处理任务</span><strong>0</strong><small>暂无待处理任务</small></div><div class="metric"><span>团队有效成员</span><strong>0</strong><small>今日持平</small></div><div class="metric"><span>待复核事项</span><strong>0</strong><small>0 个需补材料</small></div></section><section class="panel"><div class="panel-head"><h2>我的工作台</h2></div><div class="workspace-placeholder"><span>+</span>设置工作台</div></section><section class="panel tasks"><div class="panel-head"><h2>今日待办</h2><button class="link" data-outside>查看全部</button></div><table><thead><tr><th>项目</th><th>赛道</th><th>摘要</th><th>操作</th></tr></thead></table><div class="task-empty"><span aria-hidden="true">▱</span><p>今日暂无待办</p></div></section></div><aside class="home-secondary"><section class="panel home-activities" aria-labelledby="home-activity-title"><div class="panel-head"><h2 id="home-activity-title" tabindex="-1">活动中心</h2><button class="link" data-page="center">查看全部 →</button></div><div id="home-results" class="compact-list">${listMarkup(true)}</div></section><section class="panel news"><div class="panel-head"><div><h2>右豹动态</h2><p>平台公告与规则更新</p></div><button class="link" data-outside>查看全部</button></div>${[
+    return `<div class="home-grid"><div class="home-primary"><section class="hero"><div><span class="eyebrow">OPC 数字生态工作台</span><h2>数据透明 | 秒级提现 | 秒级到账</h2><p>PC 端重点服务高频接单、批量操作、团队协作。收益以平台记录为准。</p></div><div class="hero-buttons"><button class="btn" data-outside>进入项目接单</button><button class="btn" data-outside>查看今日收益</button></div></section><section class="metrics" aria-label="工作台数据"><div class="metric"><span>今日预估</span><strong>¥0.0</strong><small>较昨天持平</small></div><div class="metric"><span>待处理任务</span><strong>0</strong><small>暂无待处理任务</small></div><div class="metric"><span>团队有效成员</span><strong>0</strong><small>今日持平</small></div><div class="metric"><span>待复核事项</span><strong>0</strong><small>0 个需补材料</small></div></section><section class="panel"><div class="panel-head"><h2>我的工作台</h2></div><div class="workspace-placeholder"><span>+</span>设置工作台</div></section><section class="panel tasks"><div class="panel-head"><h2>今日待办</h2><button class="link" data-outside>查看全部</button></div><table><thead><tr><th>项目</th><th>赛道</th><th>摘要</th><th>操作</th></tr></thead></table><div class="task-empty"><span aria-hidden="true">▱</span><p>今日暂无待办</p></div></section></div><aside class="home-secondary"><section class="panel home-activities" aria-labelledby="home-activity-title"><div class="panel-head"><h2 id="home-activity-title" tabindex="-1">活动中心</h2><button class="link" data-page="center">查看全部 ${icon('arrow')}</button></div><div id="home-results" class="compact-list">${listMarkup(true)}</div></section><section class="panel news"><div class="panel-head"><div><h2>右豹动态</h2><p>平台公告与规则更新</p></div><button class="link" data-outside>查看全部</button></div>${[
       ['9','2026-11','从内容生产到项目共创，右豹文化携双业务亮相杭州','平台活动、行业交流与项目合作动态。'],
       ['9','2026-11','从追剧到赴约，右豹文化把AI漫剧带进这座城','发现更多内容创作与行业发展的新机会。'],
       ['20','2026-10','深圳展会｜洞察短剧出海新机遇','汇聚行业伙伴，共同探索内容创作新方向。']
@@ -54,7 +55,7 @@
     return compact?rows.map(card).join(''):`<div class="activity-grid">${rows.map(card).join('')}</div>`;
   }
   function center() {
-    return `<section class="center-heading"><div><h1>活动中心</h1><p>活动为额外运营激励；奖励独立展示，不计入常规收益链路，不给关系链分钱</p></div><button class="btn btn-ghost" data-refresh>↻　刷新</button></section><nav class="module-tabs" aria-label="活动中心导航"><button class="active" aria-current="page">活动列表</button><button data-ledger>我的奖励台账</button></nav><div class="center-filter-bar"><div class="activity-filters" role="tablist" aria-label="活动筛选">${filters.map(f=>`<button role="tab" id="filter-${filters.indexOf(f)}" data-filter="${f}" aria-selected="${filter===f}" aria-controls="center-results" tabindex="${filter===f?0:-1}">${f}</button>`).join('')}</div><span class="result-count" id="result-count">${listState==='loading'?'加载中…':listState==='error'?'加载失败':`共 ${filtered().length} 条活动`}</span></div><section id="center-results" class="center-results" role="tabpanel" aria-labelledby="filter-${filters.indexOf(filter)}">${listMarkup()}</section>`;
+    return `<section class="center-heading"><div><h1>活动中心</h1><p>发现项目活动与创作激励，查看活动规则和参与进展</p></div><button class="btn btn-ghost" data-refresh>${icon('refresh')}刷新</button></section><nav class="module-tabs" aria-label="活动中心导航"><button class="active" aria-current="page">${icon('activity')}活动列表</button><button data-ledger>${icon('wallet')}我的奖励台账</button></nav><div class="center-filter-bar"><div class="activity-filters" role="tablist" aria-label="活动筛选">${filters.map(f=>`<button role="tab" id="filter-${filters.indexOf(f)}" data-filter="${f}" aria-selected="${filter===f}" aria-controls="center-results" tabindex="${filter===f?0:-1}">${f}</button>`).join('')}</div><span class="result-count" id="result-count">${listState==='loading'?'加载中…':listState==='error'?'加载失败':`共 <b>${filtered().length}</b> 条活动`}</span></div><section id="center-results" class="center-results" role="tabpanel" aria-labelledby="filter-${filters.indexOf(filter)}">${listMarkup()}</section>`;
   }
   function renderPage(keepScroll=false) {
     notifyState();
@@ -64,7 +65,7 @@
     $('#page-scroll').scrollTop=keepScroll?y:0;
     $('#live-status').textContent=listState==='error'?'活动加载失败':listState==='loading'?'活动加载中':page==='center'?`${filter}，共 ${filtered().length} 条活动`:'';
   }
-  function toast(text) {clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').classList.add('show');toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3600);}
+  function toast(text) {clearTimeout(toastTimer);$('#toast').textContent=text;$('#toast').classList.add('show');toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2200);}
   function intro(a) {
     if(a.id==='training')return `<div class="rich-content"><section class="content-module"><img class="activity-poster" src="fr-wen-006-assets/training-poster.png" alt="右豹生态公益培训营介绍海报节选"></section></div>`;
     return `<div class="rich-content"><section class="content-module"><h2>${esc(a.title)}</h2><p>${esc(a.description)}。了解活动介绍、创作方向和当前项目内容，在开始前完整阅读活动说明。</p><div class="rich-note"><strong>活动时间</strong><br>${esc(a.start||'—')} ～ ${esc(a.end||'—')}</div><h3>活动说明</h3><p>本页展示当前活动已配置的信息。参与条件、内容要求与奖励结果以原活动规则为准，查看活动详情不会改变参与状态。</p></section><section class="content-module"><h2>内容与项目说明</h2><p>围绕项目内容进行创作，了解活动适用范围与原有说明。不同内容方向的具体要求按活动配置展示。</p><div class="table-scroll" tabindex="0" role="region" aria-label="活动说明表，可横向滚动"><table><thead><tr><th>信息类型</th><th>活动展示内容</th><th>阅读提示</th></tr></thead><tbody><tr><td>适用项目</td><td>${esc(a.project)}</td><td>查看原有项目说明</td></tr><tr><td>活动时间</td><td>${esc(a.start||'—')} ～ ${esc(a.end||'—')}</td><td>保留完整起止时间</td></tr><tr><td>奖励说明</td><td>以活动原有规则为准</td><td>不根据本地展示推算奖励</td></tr></tbody></table></div><p>请先阅读完整介绍，再根据当前活动提供的入口继续。<button class="link" data-rich-link>查看原有说明链接 ↗</button></p></section>${a.long?Array.from({length:4},(_,i)=>`<section class="content-module"><h2>介绍模块 ${i+3}</h2><p>这是长内容阅读场景的示例模块。正文按配置顺序连续呈现，不折叠成长摘要，也不增加后台编辑子页签。</p><p>长链接、图片和表格均应保留完整内容；缩小窗口后，文字换行，超宽表格在自己的容器内滚动。</p></section>`).join(''):''}</div>`;
@@ -85,7 +86,7 @@
       $('#detail-actions').hidden=true;return;
     }
     const tabs=validTabs();if(!tabs.includes(detailTab))detailTab=tabs[0]||'intro';
-    $('#detail-content').innerHTML=`<section class="detail-summary">${a.cover?`<div class="summary-visual">${logo(a,true)}<span class="status ${a.status==='已结束'?'ended':''}">${a.status}</span></div>`:''}<div class="summary-copy">${a.cover?'':`<span class="status ${a.status==='已结束'?'ended':''}">${a.status}</span>`}<h1 id="activity-title">${esc(a.title)}</h1>${a.description?`<p class="summary-description">${esc(a.description)}</p>`:''}<p class="summary-time">活动时间：${esc(a.start||'—')} ～ ${esc(a.end||'—')}</p>${a.tags.length?`<div class="activity-tags">${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}<div class="summary-stats"><span>浏览 <b>${number(a.views)}</b></span><span>参与 <b>${number(a.joined)}</b></span></div></div></section>${detailState==='reward'?'<div class="reward-result" role="status"><strong>恭喜中奖</strong><br>奖励结果展示示例；具体内容以原活动返回结果为准。</div>':''}${tabs.length?`<section class="detail-document"><nav class="detail-tabs" role="tablist" aria-label="活动详情内容">${tabs.map(t=>`<button id="detail-tab-${t}" role="tab" aria-controls="detail-panel" data-detail-tab="${t}" aria-selected="${detailTab===t}" tabindex="${detailTab===t?0:-1}">${tabNames[t]}</button>`).join('')}</nav><div class="detail-tab-body" id="detail-panel" role="tabpanel" aria-labelledby="detail-tab-${detailTab}">${detailTab==='intro'?intro(a):detailTab==='cases'?cases(a):ranking()}</div></section>`:''}`;
+    $('#detail-content').innerHTML=`<section class="detail-summary">${a.cover?`<div class="summary-visual">${logo(a,true)}<span class="status ${a.status==='已结束'?'ended':''}">${a.status}</span></div>`:''}<div class="summary-copy">${a.cover?'':`<span class="status ${a.status==='已结束'?'ended':''}">${a.status}</span>`}<h1 id="activity-title">${esc(a.title)}</h1>${a.description?`<p class="summary-description">${esc(a.description)}</p>`:''}<p class="summary-time">${icon('clock')}活动时间：${esc(a.start||'—')} ～ ${esc(a.end||'—')}</p>${a.tags.length?`<div class="activity-tags">${a.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>`:''}<div class="summary-stats"><span>${icon('eye')}浏览 <b>${number(a.views)}</b></span><span>${icon('users')}参与 <b>${number(a.joined)}</b></span></div></div></section>${detailState==='reward'?'<div class="reward-result" role="status"><strong>恭喜中奖</strong><br>奖励结果展示示例；具体内容以原活动返回结果为准。</div>':''}${tabs.length?`<section class="detail-document"><nav class="detail-tabs" role="tablist" aria-label="活动详情内容">${tabs.map(t=>`<button id="detail-tab-${t}" role="tab" aria-controls="detail-panel" data-detail-tab="${t}" aria-selected="${detailTab===t}" tabindex="${detailTab===t?0:-1}">${tabNames[t]}</button>`).join('')}</nav><div class="detail-tab-body" id="detail-panel" role="tabpanel" aria-labelledby="detail-tab-${detailTab}">${detailTab==='intro'?intro(a):detailTab==='cases'?cases(a):ranking()}</div></section>`:''}`;
     const show=a.buttons.length&&(buttonScope==='all'||detailTab==='intro'||!tabs.length);
     $('#detail-actions').hidden=!show;
     $('#detail-actions').innerHTML=show?a.buttons.map((t,i)=>`<button class="btn ${i===a.buttons.length-1?'btn-primary':'btn-ghost'}" data-business>${esc(t)}</button>`).join(''):'';
@@ -128,7 +129,7 @@
     if(e.key==='Tab'&&!$('#activity-drawer').hidden){const targets=[$('#detail-heading'),...$$('#activity-drawer button,#activity-drawer a,#activity-drawer [tabindex="0"]')].filter(el=>el.getClientRects().length&&el.tabIndex>=0||el.id==='detail-heading');const first=targets[0],last=targets.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
     const group=e.target.closest('.activity-filters,.detail-tabs');if(group&&['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const list=[...group.querySelectorAll('button')];let i=list.indexOf(e.target);i=e.key==='Home'?0:e.key==='End'?list.length-1:(i+(e.key==='ArrowRight'?1:-1)+list.length)%list.length;list[i].click();}
   });
-  function setScene(scene){closeDetail(false);filter='全部';listState='normal';detailState='normal';buttonScope='intro';page=scene==='home'?'home':'center';if(scene==='empty')listState='empty';if(scene==='error')listState='error';if(scene==='edge')listState='long';renderPage();if(['detail','training','edge'].includes(scene))openDetail(scene==='training'?'training':'zhihu');}
+  function setScene(scene){closeDetail(false);filter='全部';listState='normal';detailState='normal';buttonScope='intro';page=scene==='home'?'home':'center';if(scene==='empty')listState='empty';if(scene==='error')listState='error';if(scene==='edge')listState='long';renderPage();if(scene==='support')supportFrame.contentWindow.postMessage({type:'youbao-open-support'},location.origin);if(['detail','training','edge'].includes(scene))openDetail(scene==='training'?'training':'zhihu');}
   window.addEventListener('message',e=>{
     if(e.origin!==location.origin||e.source!==window.parent||e.data?.type!=='fr-wen-006:control')return;
     const m=e.data;
@@ -137,6 +138,31 @@
     if(m.listState){closeDetail(false);listState=m.listState;renderPage(true);}
     if(m.detailState){detailState=m.detailState;if(!current){if(!data().length){listState='normal';renderPage(true);}openDetail(data()[0].id);}else{renderDetail();$('#detail-scroll').scrollTop=0;}}
     if(m.buttonScope){buttonScope=m.buttonScope;if(current)renderDetail();}
+  });
+  // 原客服内容不变；宿主沿用原有展开、收起和拖动消息协议，仅按仓规不持久化位置。
+  const supportFrame=$('#workspace-support');
+  let savedSupportPos=null;
+  function applySupportPos(pos){
+    if(!pos)return;const r=supportFrame.getBoundingClientRect();
+    supportFrame.style.left=`${Math.max(8,Math.min(innerWidth-r.width-8,pos.left))}px`;
+    supportFrame.style.top=`${Math.max(8,Math.min(innerHeight-r.height-8,pos.top))}px`;
+    supportFrame.style.right='auto';supportFrame.style.bottom='auto';
+  }
+  window.addEventListener('resize',()=>{if(!supportFrame.classList.contains('workspace-support-open'))applySupportPos(savedSupportPos);});
+  window.addEventListener('message',event=>{
+    if(event.source!==supportFrame.contentWindow||event.origin!==location.origin)return;
+    if(event.data?.type==='youbao-support-panel'){
+      const open=event.data.open===true;supportFrame.classList.toggle('workspace-support-open',open);
+      if(open){supportFrame.style.left='';supportFrame.style.top='';supportFrame.style.right='0';supportFrame.style.bottom='0';}
+      else if(savedSupportPos)requestAnimationFrame(()=>applySupportPos(savedSupportPos));
+      else{supportFrame.style.left='';supportFrame.style.top='';supportFrame.style.right='';supportFrame.style.bottom='';}
+    }else if(event.data?.type==='youbao-support-minimized'){
+      supportFrame.classList.toggle('is-minimized',event.data.minimized===true);
+    }else if(event.data?.type==='youbao-support-drag'&&event.data.phase==='move'){
+      const r=supportFrame.getBoundingClientRect();
+      savedSupportPos={left:r.left+(Number(event.data.dx)||0),top:r.top+(Number(event.data.dy)||0)};
+      applySupportPos(savedSupportPos);
+    }
   });
   setScene(new URLSearchParams(location.search).get('screen')||'home');
 })();
