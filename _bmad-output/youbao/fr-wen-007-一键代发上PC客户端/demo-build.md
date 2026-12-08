@@ -6,7 +6,7 @@
 
 - 页面：`../../../demo/iteration/fr-wen-007-pc-daifa.html?tab=fe`；流程深链 `?tab=flow`。
 - 本地预览：在仓库根目录运行 `python -m http.server 19889 --directory demo/iteration`，访问 `http://127.0.0.1:19889/fr-wen-007-pc-daifa.html?tab=fe`。
-- 页内PC画面：`fr-wen-007-pc.html`、`.css`、`.js`，组件副本`fr-wen-007-components.css`、外壳脚本`fr-wen-007-shell.js`、本FR封面资源。
+- 页内PC画面：`fr-wen-007-pc.html`、`.css`、`.js`，组件副本`fr-wen-007-components.css`、同文档隔离样式`fr-wen-007-pc-inline.css`、外壳脚本`fr-wen-007-shell.js`、本FR封面资源。
 - 本目录`mockups/`保存上述文件和资源的逐字节副本，可独立预览；副本一致性已验证。
 
 ## 规范与来源
@@ -33,3 +33,7 @@
 24个评审场景各自初始化内存数据，便于重复演示；客户端内部切换标签/模块保持当前会话状态。顶层刷新重置。示例金额、门槛、次数均有说明；分成和补词/下载/回填期限沿用现行配置，未明确数值标`[待确认]`。
 
 本次没有新增管理后台页签，也没有收益日历、全局约稿、用户分享和FR-003融合任务。站外平台稿件仍由剪辑手分享H5、用户在浏览器承接，PC不镜像业务。产品例图说明交互，不代表真实跨端、下载或后台接口已完成。
+
+## 2026-12-08 批注兼容修复
+
+主预览已将产品iframe改为同文档真实元素；33项原业务回归和13项兼容检查通过，并在Codex原生顶部操作实测选取「团宠日常」后打开「添加评论…」输入框。详情见[修复证据](preview-annotation-fix.md)。同步命令：`python checks/sync-preview.py`（本需求目录执行）；它同时生成产品隔离CSS、更新主预览并同步mockups，避免后续修改恢复旧iframe。

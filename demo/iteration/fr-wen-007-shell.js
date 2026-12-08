@@ -28,7 +28,7 @@
     ['expired','稿件失效','明确禁用原因','已失效稿件保留详情与原因，领取和下载按钮禁用，不能通过重试绕过。']
   ];
   let activeScene = 'plaza', tab = 'fe', ruleOpen = false, ready = false, lastFocus;
-  function sendScene(){if(ready)$('product-frame').contentWindow.postMessage({type:'fr-wen-007-scene',screen:activeScene},location.origin);}
+  function sendScene(){if(ready)$('fr007-product').dispatchEvent(new CustomEvent('fr-wen-007-scene',{detail:{screen:activeScene}}));}
   function selectScene(name){activeScene=scenes.some(s=>s[0]===name)?name:'plaza';const s=scenes.find(s=>s[0]===activeScene);$('scenes').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.scene===activeScene));$('scene-description').innerHTML=`<strong>${s[1]}</strong>　${s[3]}`;sendScene();}
   function selectTab(name){tab=name==='flow'?'flow':'fe';document.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('active',b.dataset.tab===tab);b.setAttribute('aria-selected',b.dataset.tab===tab);});$('view-fe').hidden=tab!=='fe';$('view-flow').hidden=tab!=='flow';const u=new URL(location.href);u.searchParams.set('tab',tab);history.replaceState(null,'',u);}
   function ruleTab(which){document.querySelectorAll('[data-rule]').forEach(b=>b.classList.toggle('active',b.dataset.rule===which));$('rule-fe').classList.toggle('active',which==='fe');$('rule-admin').classList.toggle('active',which==='admin');}
@@ -39,8 +39,9 @@
   $('scenes').innerHTML='<h2>本次交互场景</h2>'+scenes.map(s=>`<button data-scene="${s[0]}">${s[1]}<small>${s[2]}</small></button>`).join('');
   $('scenes').onclick=e=>{const b=e.target.closest('[data-scene]');if(b)selectScene(b.dataset.scene);};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>selectTab(b.dataset.tab));document.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>ruleTab(b.dataset.rule));
   $('rule-button').onclick=openRule;$('rule-close').onclick=closeRule;$('rule-overlay').onclick=closeRule;$('review-button').onclick=()=>{if(ruleOpen)closeRule();document.documentElement.classList.add('is-tab-review');setParentReview(true);$('review-exit').focus();};$('review-exit').onclick=exitReview;
-  $('reset-demo').onclick=()=>{if(ready)$('product-frame').contentWindow.postMessage({type:'fr-wen-007-reset'},location.origin);activeScene='plaza';selectScene('plaza');};
-  window.addEventListener('message',e=>{if(e.source!==$('product-frame').contentWindow||e.origin!==location.origin)return;if(e.data?.type==='fr-wen-007-ready'){ready=true;sendScene();}if(e.data?.type==='fr-wen-007-escape'){if(ruleOpen)closeRule();else exitReview();}});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ruleOpen)closeRule();else exitReview();}if(e.key==='Tab'&&ruleOpen){const all=[...$('rule-drawer').querySelectorAll('button')];if(e.shiftKey&&(document.activeElement===all[0]||!all.includes(document.activeElement))){e.preventDefault();all.at(-1).focus();}else if(!e.shiftKey&&(document.activeElement===all.at(-1)||!all.includes(document.activeElement))){e.preventDefault();all[0].focus();}}});
+  $('reset-demo').onclick=()=>{if(ready)$('fr007-product').dispatchEvent(new CustomEvent('fr-wen-007-reset'));activeScene='plaza';selectScene('plaza');};
+  $('fr007-product').addEventListener('fr-wen-007-ready',()=>{ready=true;sendScene();});
+  $('fr007-product').addEventListener('fr-wen-007-escape',()=>{if(ruleOpen)closeRule();else exitReview();});
+  document.addEventListener('keydown',e=>{if(e.defaultPrevented)return;if(e.key==='Escape'){if(ruleOpen)closeRule();else exitReview();}if(e.key==='Tab'&&ruleOpen){const all=[...$('rule-drawer').querySelectorAll('button')];if(e.shiftKey&&(document.activeElement===all[0]||!all.includes(document.activeElement))){e.preventDefault();all.at(-1).focus();}else if(!e.shiftKey&&(document.activeElement===all.at(-1)||!all.includes(document.activeElement))){e.preventDefault();all[0].focus();}}});
   selectTab(new URLSearchParams(location.search).get('tab'));selectScene(new URLSearchParams(location.search).get('screen')||'plaza');
 })();
