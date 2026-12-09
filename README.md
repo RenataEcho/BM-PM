@@ -21,6 +21,7 @@ python3 -m http.server 19889 --directory demo/iteration
 | 右豹PC | FR-004 | 国内项目优化 | 待开始 | [查看 Demo](demo/iteration/framework-shell.html?tab=fe#youbao-pc/fr-004) |
 | 右豹主业务 | FR-XIAOYU-006 | 新增关键词查询操作 | 开发中 | [查看 Demo](demo/iteration/fr-xiaoyu-006.html) |
 | 右豹主业务 | FR-wen-006 | PC活动中心优化 | 待开始 | [查看 Demo](demo/iteration/framework-shell.html?tab=fe#youbao/fr-wen-006) |
+| 右豹主业务 | FR-wen-007 | 一键代发上PC客户端 | 开发中 | [查看 Demo](demo/iteration/framework-shell.html?tab=fe#youbao/fr-wen-007) |
 | 右豹主业务 | FR-XIAOYU-004 | 批量传订单 | 待开始 | [查看 Demo](demo/iteration/framework-shell.html#youbao/fr-xiaoyu-004) |
 | 右豹主业务 | FR-XIAOYU-005 | 项目详情页新增工具列表 | 开发中 | [查看 Demo](demo/iteration/framework-shell.html#youbao/fr-xiaoyu-005) |
 | 右豹主业务 | FR-wen-005 | 一键代发用户定向约稿； | 开发中 | [查看 Demo](demo/iteration/fr-wen-005-directed.html?tab=fe) |
@@ -67,6 +68,8 @@ FR-CoCo-007 初始状态为「待开始」，属于「待开始」。手机画�
 FR-CoCo-008 初始状态为「待开始」，属于「待开始」。手机画面按给定合伙人搜索 Demo 还原。页内需求规则可编辑并保存。总览深链：[前端交互](http://127.0.0.1:19889/framework-shell.html?tab=fe#youbao/fr-coco-008)。
 
 FR-wen-006 初始状态为「待开始」（2026-11-26 已确认），属于「待开始」；状态沿用上述 localStorage 保存范围。总览深链：[前端交互](http://127.0.0.1:19889/framework-shell.html?tab=fe#youbao/fr-wen-006)、[业务流程](http://127.0.0.1:19889/framework-shell.html?tab=flow#youbao/fr-wen-006)。本需求无管理后台增量；直接 Demo 为 [活动体验页](demo/iteration/fr-wen-006-activities.html?tab=fe)。
+
+FR-wen-007 初始状态为「开发中」（根据当前设计与原型评审仍在进行推定，需产品确认），属于「进行中」；状态沿用上述 localStorage 保存范围。总览深链：[前端交互](http://127.0.0.1:19889/framework-shell.html?tab=fe#youbao/fr-wen-007)、[业务流程](http://127.0.0.1:19889/framework-shell.html?tab=flow#youbao/fr-wen-007)。直接 Demo：[一键代发 PC 原型](demo/iteration/fr-wen-007-pc-daifa.html?tab=fe)。
 
 ## 待编号需求草稿
 
