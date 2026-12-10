@@ -152,12 +152,12 @@ button{min-height:34px;border-radius:7px}
 .rich-editor{border:1px solid #cad1df;border-radius:7px;overflow:hidden;background:white}.rich-editor:focus-within{border-color:#5369eb}.rich-tools{display:flex;flex-wrap:wrap;gap:2px;padding:5px;background:#f6f7fa;border-bottom:1px solid #dde2ec}#edit .rich-tools button{font-size:13px;background:transparent;border:0;min-height:28px;padding:4px 7px}#edit .rich-tools button:hover{background:#e4e9fb}.rich-editor #rich{margin:0;min-height:140px;padding:12px;border:0;outline:0;line-height:1.6}.rich-editor #rich:empty:before{content:attr(data-placeholder);color:#9098aa;pointer-events:none}
 </style></head><body>
 <header><div><h1>FR-XIAOYU-003 · 小程序推广计划 <span style="font-size:12px;font-weight:400;color:#a8b5cc;margin-left:14px">v2 · 优化草稿</span></h1><nav class="top" aria-label="需求视图"><button id="frontTab" aria-selected="true">前端</button><button id="businessTab" aria-selected="false">后台</button><button id="mapTab" aria-selected="false">流程图</button><button id="reviewFullscreen">全屏预览</button><button class="primary" id="openRules" aria-expanded="false">需求规则</button></nav></div></header>
-<main><section id="front"><div class="box" style="margin-top:0"><h2>前端交互</h2><nav class="toolbar" aria-label="前端场景"><button data-front-scene="list">项目列表</button><button data-front-scene="project">项目任务列表</button><button data-front-scene="detail">任务详情页</button></nav><div class="toolbar"><button data-order-scenario="none">项目无订单 · 隐藏月榜</button><button data-order-scenario="has">项目有订单 · 展示月榜</button></div><p id="frontLocation">当前页面 · 项目列表</p><p class="muted">点击项目的「查看」，选择任务进入详情，再获取参与入口。使用返回按钮逐页返回。</p></div><iframe id="frontFrame" title="设备前端连续交互" src="fr-xiaoyu-003-mobile.html" style="height:850px"></iframe></section><section id="business" hidden><div class="box" style="margin-top:0;margin-bottom:16px"><strong>场景演示</strong><div class="toolbar" style="margin-top:12px;margin-bottom:0"><button data-scenario="launch">管理后台配置并上架</button><button data-scenario="commission">调整分佣规则</button><button data-scenario="ledger">查询流水</button></div><p id="scenarioNote" class="muted">先在管理后台准备任务，再到设备前端查看和参与。</p></div><div id="sceneGuide" class="box"></div><nav id="steps" class="steps" aria-label="流程步骤"></nav><div class="box" id="stepNote"></div><section class="box layout" id="admin"><nav class="menu" id="menu" aria-label="后台菜单"></nav><div class="stage"><div id="stage"></div><div id="scenarioNext" class="toolbar" style="margin-top:20px"></div></div></section><section class="box" id="mobile" hidden><h2>设备前端</h2><p class="muted">从左侧手机选择项目，再在中间选择任务，右侧展示所选任务详情。数据均为交互演示。</p><iframe title="项目列表、项目页和任务详情页" src="fr-xiaoyu-003-mobile.html"></iframe></section></section>
+<main><section id="front"><div class="box" style="margin-top:0"><h2>前端交互</h2><nav class="toolbar" aria-label="前端场景"><button data-front-scene="list">项目列表</button><button data-front-scene="project">项目任务列表</button><button data-front-scene="detail">任务详情页</button></nav><p id="frontLocation">当前页面 · 项目列表</p><p class="muted">点击项目的「查看」，选择任务进入详情，再获取参与入口。使用返回按钮逐页返回。</p></div><iframe id="frontFrame" title="设备前端连续交互" src="fr-xiaoyu-003-mobile.html" style="height:850px"></iframe></section><section id="business" hidden><div class="box" style="margin-top:0;margin-bottom:16px"><strong>场景演示</strong><div class="toolbar" style="margin-top:12px;margin-bottom:0"><button data-scenario="launch">管理后台配置并上架</button><button data-scenario="commission">调整分佣规则</button><button data-scenario="ledger">查询流水</button></div><p id="scenarioNote" class="muted">先在管理后台准备任务，再到设备前端查看和参与。</p></div><div id="sceneGuide" class="box"></div><nav id="steps" class="steps" aria-label="流程步骤"></nav><div class="box" id="stepNote"></div><section class="box layout" id="admin"><nav class="menu" id="menu" aria-label="后台菜单"></nav><div class="stage"><div id="stage"></div><div id="scenarioNext" class="toolbar" style="margin-top:20px"></div></div></section><section class="box" id="mobile" hidden><h2>设备前端</h2><p class="muted">从左侧手机选择项目，再在中间选择任务，右侧展示所选任务详情。数据均为交互演示。</p><iframe title="项目列表、项目页和任务详情页" src="fr-xiaoyu-003-mobile.html"></iframe></section></section>
 <section id="map" class="flow" hidden></section></main>
 <dialog id="rules"><form method="dialog"><button>关闭</button></form><h2>FR-XIAOYU-003 · 小程序推广计划 · v2 优化草稿需求规则</h2><nav class="rule-tabs"><button type="button" id="frontRulesTab">前端需求</button><button type="button" id="adminRulesTab">后台需求</button></nav><div class="rule-scroll"><p id="ruleContext" class="muted"></p>
 <h3>管理后台前端</h3><p>新建项目统一归属于“小程序推广计划”，项目方管理仅配置二级页面的项目名称、项目ID、展示状态、项目说明和排序。一级赛道和短剧链接由其他后台接口统一维护。任务管理获取撮合平台任务数据，流水管理获取撮合平台订单数据。比例设置同时支持前端展示和原始订单拉取后的达人收益计算，分佣计算规则解释公式与用户入账方式。</p><ul><li>项目 → 小程序推广计划下提供项目方管理、任务管理、分佣设置和流水管理。任务列表默认展示同步任务，按后端结果刷新归属和上架状态。</li><li>比例设置包含通用和任务自定义两页。已创建规则通过删除后重建调整，删除后原规则立即失效。</li></ul>
 <h3>后端</h3><ul><li>查询合作小程序任务 ID，再按 ID 拉取详情，按任务 ID 去重入库。ID 接口单次查询时间范围最长 7 天。手动新增时用任务路径查详情，取得 ID 后走同一入库流程。</li><li>后端处理任务与项目方关联及批量上架。重新同步更新抖音任务数据，保留右豹归属与上架配置。</li><li>有效任务自定义规则优先，未命中按订单类型和右豹用户身份匹配通用规则。删除时旧规则失效，新规则按创建时间生效。自定义规则删除后、重建前按通用规则计算。历史流水保留实际采用的比例及计算方式。</li><li>任务统计和流水逐项映射文档支持的返回参数。接待数、投稿数、逐笔订单及用户映射等字段的数据来源待确认。</li></ul>
-<h3>终端前端</h3><ul><li>展示后端返回的已上架任务。发现页进入项目列表，项目页展示项目方和任务卡片，任务详情展示结算方式、右豹前端分成和抖音分成，并提供参与入口。</li><li>达人在抖音完成绑定、接单和挂链投稿。右豹到抖音的正式跳转与二维码对接方式待确认。</li></ul></div></dialog>
+<h3>终端前端</h3><ul><li>入口位于变现页的短剧推广分类。推广计划按项目展示卡片，点击后打开该卡片关联的任务。</li><li>任务详情使用同一条任务的结算数据和二维码。当前二维码为演示数据，支持保存图片。</li></ul></div></dialog>
 <dialog id="commissionHelp"><form method="dialog"><button>关闭</button></form><h2>计算与发放说明</h2><h3>比例与公式的关系</h3><p>一条分佣规则同时保存适用范围、结算比例、前端展示比例和计算方式。结算比例作用于计算基数；前端比例仅展示，不重复参与计算。新增弹窗中的试算只使用当前未保存的表单值。</p><h3>如何确定佣金</h3><p>任务自定义规则优先；未命中时按订单类型和用户身份匹配通用规则。</p><p>按官方流水计算：试算基数 × 用户结算比例。</p><p>按机构分佣后计算：试算基数 × 机构分成比例 × 用户结算比例。</p><p>试算暂用订单净额并四舍五入到分，正式金额字段与公式待确认。前端展示比例用于任务页展示，收益计算使用结算比例。</p><h3>动态试算如何变化</h3><p>输入净额或结算比例后实时重算；选择按机构分佣后计算时启用机构分成，并新增机构分佣计算步骤。选择按官方流水计算时禁用机构分成。空值和越界输入不输出金额，0 是有效值。修改前端比例只更新展示预览。</p><h3>如何给到用户</h3><p>应得佣金 → 结算校验 → 关联右豹用户 → 按确认后的发放条件入账。保存规则不触发打款，试算金额不等于已到账金额。未命中任何规则时标记待配置，不默认按 0 元结算（本版草稿建议）。</p><p>通过订单、任务和达人映射关联右豹用户 ID。到账账户、发放条件、到账时间和退款扣回规则待确认。</p><h3>何时生效</h3><p>新建规则按创建时间生效。删除自定义规则后按通用规则计算，历史流水保留原结果。</p></dialog><dialog id="edit"><form id="editForm"><h2 id="editTitle"></h2><div id="editFields"></div><p><button type="button" id="cancel">取消</button> <button class="primary">确定</button></p></form></dialog>
 <script>
 const model=[
@@ -214,7 +214,7 @@ const pageGuides = {
  1:['建立项目展示信息','点击新增，选择项目名称并填写项目ID并保存。','保存项目方，提供给任务关联和终端展示。','列表出现新项目方，名称和ID与配置一致。'],
  2:['同步任务并提交上架','点击更新同步任务查看结果，勾选任务后点击任务批量上架。','查询任务 ID 和详情并去重入库，处理归属与上架，返回逐条结果。','同步任务出现在列表，上架成功的任务状态更新并可在终端展示。'],
  3:['确定任务使用的分佣规则','通用规则按订单类型和用户身份创建，特殊任务在自定义 Tab 中按已同步任务 ID 配置。','按创建时间启用规则，有效自定义优先，未命中时匹配通用规则。','新规则出现在列表，删除后从列表移除，历史流水保留原规则。'],
- 4:['让达人找到并参与任务','从项目入口打开项目页，搜索任务，打开详情并点击参与入口。','提供已上架任务和用户对应展示比例，正式接入后提供参与链接。','任务信息与后台一致，详情展示右豹前端比例和抖音分成。'],
+ 4:['让达人找到并参与任务','从项目入口打开项目页，搜索任务，打开详情并点击参与入口。','提供已上架任务和用户对应展示比例，正式接入后提供参与链接。','任务信息与后台一致，详情展示对应任务的结算信息、二维码和富文本任务要求。'],
  5:['核对任务流水使用的规则','输入任务 ID 或用户 ID，点击查询，查看任务信息与比例。','返回文档支持的流水数据、用户关联和当时使用的规则快照。','可核对项目、任务、用户、三种比例、计算方式和创建时间。']
 };
 let scenePosition=0;
@@ -465,9 +465,9 @@ by('openRules').onclick=()=>{
  if(old)old.remove();
  const note=document.createElement('div');note.id='contextRule';note.className='box';
  const frontRules={
- list:'一级赛道读取统一配置，二级页面展示项目方管理选定的项目名称。点击查看，带项目标识进入该项目任务列表。',
- project:'展示顶部搜索栏、项目名称、任务推荐区。月榜和剧单入口共用模块，左侧为已配置链接的「查看剧单」按钮，右侧为有订单时展示的月榜。无订单且未配置链接时隐藏整个模块。剧场数为 1，项目名称为爱奇艺。热门榜和任务推荐区按后台返回内容展示，点击任务进入任务详情。',
- detail:'任务推荐区点击进入项目详情，展示任务内容及配置的分成比例。获取参与入口后衔接抖音绑定、接单和投稿。',
+ list:'在变现页选择「短剧推广」，点击「推广计划」的查看按钮，进入二级项目列表。',
+ project:'顶部支持按项目名或任务名搜索。双列卡片只展示可见项目的已上架推荐任务，每个项目最多一张卡。多个任务匹配时取推荐顺序中的第一条。标题使用后台项目名称，副标题固定为「推广计划」，结算信息取该条任务。当前示例仅展示一张「爱奇艺」卡片，点击进入对应任务详情。',
+ detail:'详情标题和二维码下方名称均取后台项目名称。页面依次展示投稿时间、对应任务的结算信息、扫码参与及保存二维码、任务要求。任务要求优先显示该任务单独配置的富文本，否则继承项目说明。返回后回到项目列表。',
  participate:'演示弹窗说明绑定、接单和挂链投稿。正式合作链接、二维码以及绑定状态接口仍待确认。'
  };
  note.textContent=activeTab==='front'?frontRules[frontPage]:activeTab==='business'?pageGuides[step].slice(1).join(' '):'四条泳道分别表示管理后台、右豹后端、设备前端和抖音侧。判断节点标注是与否的后续处理。';
@@ -553,7 +553,7 @@ function switchRuleTab(front){
  ruleSections.forEach(title=>{
   const visible=front?title.textContent==='终端前端':title.textContent!=='终端前端';
   title.hidden=!visible;
-  if(title.nextElementSibling)title.nextElementSibling.hidden=!visible;
+  for(let el=title.nextElementSibling;el&&el.tagName!=='H3';el=el.nextElementSibling)el.hidden=!visible;
  });
 }
 by('frontRulesTab').onclick=()=>{switchRuleTab(true);const context=by('contextRule');if(context)context.hidden=activeTab==='business'};
