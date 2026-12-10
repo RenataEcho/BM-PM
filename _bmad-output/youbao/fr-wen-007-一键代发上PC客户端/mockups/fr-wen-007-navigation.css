@@ -1,0 +1,267 @@
+/* FR-wen-007：导航与顶栏复刻自用户提供的《右豹PC优化.html》，最终橙色 v2.0。 */
+#client .client-nav{width:220px;padding:12px 12px 12px 8px;background:#fff;border-right:1px solid #F1F5F9;overflow:auto;scrollbar-width:thin;display:flex;flex-direction:column;min-height:0}
+#client .client-nav nav{padding:0;overflow:visible}
+#client .client-nav .brand{margin:0 0 10px;padding:2px 4px 12px;border-bottom:1px solid #F1F5F9;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#0F172A;white-space:nowrap}
+#client .brand-mark{
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #FFF4ED;
+  border: 1px solid rgba(255, 90, 31, 0.16);
+  padding: 2px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+#client .brand-mark img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+#client .brand-tag{
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #FFF4ED;
+  color: #FF5A1F;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#client .client-nav nav div{
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#client .client-nav nav .workbench-link{
+  margin: 0 !important;
+}
+#client .yb-nav{
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+#client .yb-nav-group{
+  display: flex;
+  flex-direction: column;
+}
+#client .yb-nav-item,#client .yb-nav-group-btn{
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #1E293B;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+#client .yb-nav-label{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+}
+#client .yb-nav-icon{
+  width: 16px;
+  height: 16px;
+  color: #64748B;
+  flex-shrink: 0;
+  transition: color .15s;
+}
+#client .yb-nav-item:hover,#client .yb-nav-group-btn:hover{
+  background: #F8FAFC !important;
+  color: #0F172A !important;
+  border-color: transparent !important;
+}
+#client .yb-nav-item:hover .yb-nav-icon,#client .yb-nav-group-btn:hover .yb-nav-icon{
+  color: #0F172A;
+}
+#client .yb-nav-item.active{
+  background: #FFF4ED !important;
+  color: #FF5A1F !important;
+  font-weight: 600 !important;
+  border: 1px solid rgba(255, 90, 31, 0.14) !important;
+}
+#client .yb-nav-item.active .yb-nav-icon{
+  color: #FF5A1F !important;
+}
+#client .yb-nav-item.active::before,#client .yb-nav-subitem.active::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  border-radius: 99px;
+  background: #FF5A1F;
+}
+#client .yb-nav-group:has(.yb-nav-subitem.active) > .yb-nav-group-btn{
+  color: #FF5A1F !important;
+  font-weight: 500;
+}
+#client .yb-nav-group:has(.yb-nav-subitem.active) > .yb-nav-group-btn .yb-nav-icon,#client .yb-nav-group:has(.yb-nav-subitem.active) > .yb-nav-group-btn .yb-nav-caret{
+  color: #FF5A1F !important;
+}
+#client .yb-nav-caret{
+  width: 14px;
+  height: 14px;
+  color: #64748B;
+  transition: transform .18s ease, color .15s;
+  flex-shrink: 0;
+}
+#client .yb-nav-group-btn[aria-expanded="false"] .yb-nav-caret{
+  transform: rotate(-90deg);
+}
+#client .yb-nav-sub{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 6px 20px !important;
+  padding: 2px 0 2px 10px !important;
+  border-left: 1.5px solid #EEF2F6 !important;
+}
+#client .yb-nav-subitem{
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px 0 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent;
+  color: #64748B;
+  font-size: 13px;
+  font-weight: 400;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .15s, color .15s, border-color .15s;
+}
+#client .yb-nav-sub{margin-left:14px!important;padding-left:8px!important}
+#client .yb-nav-subitem:hover{
+  background: #F8FAFC;
+  color: #0F172A;
+}
+#client .yb-nav-subitem.active{
+  background: #FFF4ED;
+  color: #FF5A1F;
+  font-weight: 600;
+  border: 1px solid rgba(255, 90, 31, 0.14) !important;
+}
+#client .nav-badge{
+  font-size: 11px; padding: 1px 6px; border-radius: 999px; font-weight: 600;
+  background: #F1F5F9; color: #64748B; font-variant-numeric: tabular-nums;
+}
+#client .yb-nav-subitem.active .nav-badge:not(.hot):not(.new){
+  background: rgba(255, 90, 31, 0.12);
+  color: #FF5A1F;
+}
+#client .nav-badge.hot{ background: #fef0f0; color: #f56c6c; }
+#client .nav-badge.new{
+  background: #FF5A1F;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+#client .aside-foot{
+  margin-top: auto;
+  padding: 12px 8px 2px;
+  border-top: 1px solid #f0f2f5;
+  font-size: 11.5px;
+  color: #909399;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#client .header-crumb-root{ color: #909399; font-weight: 500; font-size: 13px; }
+#client .header-crumb-sep{ color: #dcdfe6; font-weight: 400; }
+#client #breadcrumb{ font-size: 14px; font-weight: 700; color: #323639; }
+#client .gs-kbd{
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font-size: 11px; padding: 1px 5px; border-radius: 4px;
+  border: 1px solid #e4e7ed; background: #fff; color: #909399; pointer-events: none;
+}
+#client #workspace-search{ width: 245px; padding-right: 42px; }
+#client #workspace-search:focus{ width: 300px; }
+#client .gs-item.is-focused{ background: #FFF4ED !important; }
+#client .notif-wrap{ position: relative; }
+#client .notif-btn{ position: relative; }
+#client .notif-dot{
+  position: absolute; top: -4px; right: -4px; min-width: 16px; height: 16px;
+  padding: 0 4px; border-radius: 999px; background: #f56c6c; color: #fff;
+  font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+}
+#client .notif-popover{
+  position: absolute; top: 38px; right: 0; width: 320px;
+  background: #fff; border: 1px solid #e4e7ed; border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .14); z-index: 210; overflow: hidden;
+}
+#client .notif-head{
+  padding: 10px 14px; border-bottom: 1px solid #ebeef5;
+  display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700;
+}
+#client .notif-item{
+  width: 100%; text-align: left; border: 0 !important; border-bottom: 1px solid #f2f4f7 !important;
+  border-radius: 0 !important; padding: 10px 14px; background: #fff !important; display: block;
+}
+#client .notif-item:hover{ background: #f7faff !important; }
+#client .notif-item b{ display: block; font-size: 12.5px; color: #323639; margin-bottom: 2px; }
+#client .notif-item small{ display: block; font-size: 11.5px; color: #909399; }
+#client .user-pill{
+  display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px 0 5px;
+  border-radius: 999px; border: 1px solid #e4e7ed; background: #f8f9fb;
+  color: #323639; font-size: 12.5px; font-weight: 600; text-decoration: none;
+}
+#client .user-pill:hover{ background: #FFF4ED; border-color: #FFD6C2; color: #FF5A1F; }
+#client .user-avatar{
+  width: 22px; height: 22px; border-radius: 50%; background:#FF5A1F;
+  color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center;
+}
+#client .client-header{position:relative;top:auto;z-index:3;height:52px;padding:0 20px;gap:14px;background:#fff;border-bottom:1px solid #EAEEF4;display:flex;align-items:center;justify-content:space-between;flex:none;min-width:0}
+#client .header-left-tools{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:#323639;min-width:0}
+#client .header-icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:6px;border:1px solid #e4e7ed;background:#fff;color:#606266;font-size:14px;cursor:pointer;text-decoration:none;flex:none}
+#client .header-icon-btn:hover{background:#FFF4ED;border-color:#FFD6C2;color:#FF5A1F}
+#client .global-search-wrap{position:relative}
+#client #workspace-search{width:245px;height:32px;padding:4px 42px 4px 10px;font-size:13px;border:1px solid #dcdfe6;border-radius:6px;background:#f8f9fb;color:#323639;transition:width .18s,background-color .15s,border-color .15s}
+#client #workspace-search:focus{width:300px;background:#fff;border-color:#FF5A1F;outline:none}
+#client .workbench-header-actions{display:inline-flex;align-items:center;gap:10px;margin-left:auto;min-width:0}
+#client .workspace-tabs{height:42px;padding:5px 16px 0;gap:4px}
+#client .workspace-tabs>div{max-width:250px}
+#client .workspace-tabs button{font-size:12px}
+#client .client-nav .yb-nav-sub[hidden]{display:none!important}
+#client .yb-nav-group-btn:focus-visible,#client .yb-nav-subitem:focus-visible,#client .yb-nav-item:focus-visible,#client .header-icon-btn:focus-visible,#client .user-pill:focus-visible{outline:2px solid #FF5A1F;outline-offset:1px}
+@container(max-width:1050px){#client{grid-template-columns:175px minmax(0,1fr)}#client .client-nav{width:175px}#client .client-nav .brand{font-size:11px}#client .header-crumb-root{display:none}#client #workspace-search{width:160px}#client #workspace-search:focus{width:180px}}
+@media(prefers-reduced-motion:reduce){#client .yb-nav-item,#client .yb-nav-group-btn,#client .yb-nav-subitem,#client #workspace-search{transition:none}}
+
+/* 嵌入工作区以可用内容宽度折叠顶栏辅助项，导航和主动作保持可达。 */
+#client .client-main{container-type:inline-size}
+@container(max-width:850px){#client .header-crumb-root{display:none}#client #workspace-search{width:170px}#client #workspace-search:focus{width:190px}#client .client-header{gap:10px;padding-inline:16px}#client .header-left-tools{gap:8px}}
+@container(max-width:650px){#client #workspace-search{width:145px}#client #workspace-search:focus{width:155px}#client .user-pill{padding-right:5px}#client .user-pill>span:last-child{display:none}#client .workbench-header-actions{gap:8px}#client #breadcrumb{font-size:12px}}
+
+/* 复用附件搜索结果覆盖层，避免结果挤压52px顶栏。 */
+#client .global-search-results{position:absolute;top:38px;right:0;width:300px;max-height:340px;overflow:auto;background:#fff;border:1px solid #EAEEF4;border-radius:8px;padding:6px;box-shadow:0 10px 28px rgba(15,23,42,.14);z-index:200}
+#client .workspace-search-result{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 10px;border:0;background:transparent;text-align:left;border-radius:6px;color:#334155;font-size:13px;cursor:pointer}
+#client .workspace-search-result:hover,#client .workspace-search-result:focus-visible{background:#FFF4ED;color:#FF5A1F}
+
+/* 第七轮：子菜单整体向右递进，含选中底色与左侧标识。 */
+#client .client-nav .yb-nav-sub{margin:2px 0 6px 14px!important;padding:2px 0 2px 8px!important;border-left:1.5px solid #EEF2F6!important}
+#client .client-nav .yb-nav-subitem{padding:0 10px 0 12px!important}

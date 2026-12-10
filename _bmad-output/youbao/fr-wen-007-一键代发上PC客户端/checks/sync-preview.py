@@ -55,7 +55,7 @@ def scoped_css(css):
     return '\n'.join(output)
 
 
-css = (DEMO / 'fr-wen-007-pc.css').read_text(encoding='utf-8-sig')
+css = (DEMO / 'fr-wen-007-pc.css').read_text(encoding='utf-8-sig') + '\n' + (DEMO / 'fr-wen-007-navigation.css').read_text(encoding='utf-8-sig')
 inline_css = scoped_css(css)
 inline_css += '''
 #fr007-product {position:relative;isolation:isolate;transform:translateZ(0);min-width:944px;min-height:600px;height:100%;overflow:hidden}
@@ -86,6 +86,6 @@ shell = re.sub(r'<script defer src="fr-wen-007-shell.js(?:\?[^"]*)?"></script>',
 shell_path.write_text(shell, encoding='utf-8')
 destination = FR / 'mockups'
 for name in ('fr-wen-007-pc-daifa.html', 'fr-wen-007-pc.html', 'fr-wen-007-pc.css',
-             'fr-wen-007-pc-inline.css', 'fr-wen-007-pc.js', 'fr-wen-007-components.css', 'fr-wen-007-shell.js'):
+             'fr-wen-007-pc-inline.css', 'fr-wen-007-navigation.css', 'fr-wen-007-pc.js', 'fr-wen-007-components.css', 'fr-wen-007-shell.js'):
     shutil.copyfile(DEMO / name, destination / name)
 print('已生成同文档产品画面、隔离样式并同步 mockups。')
